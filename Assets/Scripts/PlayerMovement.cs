@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Xml;
 using UnityEditor.Build;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,6 +26,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 movement;
     private Rigidbody2D rb;
     private float prevMovementy;
+    private bool facingRight = true;
+    private int untilDashStop = -1;
+    private int dashesRemaining = 1;
 
     void Start()
     {
@@ -40,6 +44,16 @@ public class PlayerMovement : MonoBehaviour
     {
         movement = context.ReadValue<Vector2>();
         
+    }
+    public void sprint(InputAction.CallbackContext context)
+    {
+        if (facingRight&&dashesRemaining==1&&untilDashStop==-1)
+        {
+            horizontalVelocity += 20;
+            maxHorizontalVelocity += 20;
+            untilDashStop = 10;
+        }
+        dashesRemaining = 0;
     }
     public void unlockElement(string element)
     {
@@ -109,9 +123,13 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {
-        
-        float dt = Time.fixedDeltaTime;
-
+        if (untilDashStop == 0)
+        {
+            maxHorizontalVelocity -= 20;
+            untilDashStop = -1;
+        }
+        if (untilDashStop > 0) untilDashStop--;
+            float dt = Time.fixedDeltaTime;
         // Horizontal movement
         if (movement.x > 0)
         {
@@ -127,6 +145,7 @@ public class PlayerMovement : MonoBehaviour
                 horizontalVelocity, 0f, 4 * dt);
         }
         grounded = Physics2D.Raycast(transform.position, -Vector3.up, GetComponent<Collider2D>().bounds.extents.y + 0.1f);
+        if (grounded) dashesRemaining = 1;
         if (grounded&&rb.linearVelocityY<=0) jumps = 0;
         // Vertical movement
         if (movement.y > 0 && jumps < maxJumps&&prevMovementy<=0)
