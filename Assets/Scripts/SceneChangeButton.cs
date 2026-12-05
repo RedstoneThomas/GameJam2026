@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class SceneChangeButton : MonoBehaviour
 {
-    public void playButton()
+    public static void playButton()
     {
         SceneManager.LoadScene("MainGame");
     }

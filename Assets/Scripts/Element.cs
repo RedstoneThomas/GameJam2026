@@ -2,15 +2,28 @@ using UnityEngine;
 
 public class Element : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public PlayerMovement player;
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        switch(gameObject.name)
+        {
+            case "AirGem":
+                player.currentElement = "air";
+                player.unlockElement("air");
+                break;
+            case "EarthGem":
+                player.currentElement = "ground";
+                player.unlockElement("ground");
+                break;
+            case "WaterGem":
+                player.currentElement = "water";
+                player.unlockElement("water");
+                break;
+            case "FireGem":
+                player.currentElement = "fire";
+                player.unlockElement("fire");
+                break;
+        }
+        Destroy(gameObject);
     }
 }
