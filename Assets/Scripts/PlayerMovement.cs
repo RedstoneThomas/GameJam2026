@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Xml;
 using UnityEditor.Build;
 using UnityEngine;
@@ -7,15 +8,15 @@ public class PlayerMovement : MonoBehaviour
 {
     public float horizontalVelocity = 0f;
     public float verticalVelocity = 0f;
-    public float maxHorizontalVelocity = 6f;
-    public float maxVerticalVelocity = 6f;
+    public float maxHorizontalVelocity;
+    public float maxVerticalVelocity;
 
-    public float horizontalAcceleration = 20f;
-    public float jumpHeight = 7f;
+    public float horizontalAcceleration;
+    public float jumpHeight;
 
-    private bool unlockedAir = true;
-    private bool unlockedWater = true;
-    private bool unlockedFire = true;
+    private bool unlockedAir = false;
+    private bool unlockedWater = false;
+    private bool unlockedFire = false;
     private bool unlockedGround = true;
     public string currentElement;
     private int maxJumps = 2;
@@ -28,11 +29,12 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        maxHorizontalVelocity = 6f;
-        maxVerticalVelocity = 6f;
-        horizontalAcceleration = 20f;
-        jumpHeight = 7f;
-}
+        maxHorizontalVelocity = 4f;
+        maxVerticalVelocity = 4f;
+        horizontalAcceleration = 10f;
+        jumpHeight = 11f;
+        rb.gravityScale = 3f;
+       }
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -49,9 +51,58 @@ public class PlayerMovement : MonoBehaviour
             case "ground":unlockedGround = true;break;
         }
     }
+    public void setElement(InputAction.CallbackContext context)
+    {
+        switch (context.control.name) 
+        {
+            case "1":
+                if (unlockedAir) setElementVariables("air");
+                break;
+            case "2":
+                if (unlockedGround) setElementVariables("ground");
+                break;
+            case "3":
+                if (unlockedFire) setElementVariables("fire");
+                break;
+            case "4":
+                if (unlockedWater) setElementVariables("water");
+                break;
+        }
+    }
+    public void setElementVariables(string element)
+    {
+        switch (element)
+        {
+            case "air":
+                jumpHeight = 11;
+                maxHorizontalVelocity = 7;
+                rb.gravityScale = 2;
+                currentElement = "air";
+                maxJumps = 2;
+                break;
+            case "ground":
+                jumpHeight = 20;
+                maxVerticalVelocity = 4f;
+                rb.gravityScale = 8;
+                currentElement = "ground";
+                maxJumps = 2;
+                break;
+            case "fire":
+                currentElement = "fire";
+                jumpHeight = 11f;
+                maxHorizontalVelocity = 4f;
+                rb.gravityScale = 3f;
+                maxJumps = 2;
+                break;
+            case "water":
+                currentElement = "water";
+                maxJumps = 1;
+                break;
+        }
+    }
     void Update()
     {
-
+        
         float dt = Time.fixedDeltaTime;
 
         // Horizontal movement
@@ -66,7 +117,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             horizontalVelocity = Mathf.MoveTowards(
-                horizontalVelocity, 0f, horizontalAcceleration * dt);
+                horizontalVelocity, 0f, 4 * dt);
         }
         grounded = Physics2D.Raycast(transform.position, -Vector3.up, GetComponent<Collider2D>().bounds.extents.y + 0.1f);
         if (grounded&&rb.linearVelocityY<=0) jumps = 0;

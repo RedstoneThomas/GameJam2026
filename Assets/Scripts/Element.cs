@@ -8,19 +8,19 @@ public class Element : MonoBehaviour
         switch(gameObject.name)
         {
             case "AirGem":
-                player.currentElement = "air";
+                player.setElementVariables("air");
                 player.unlockElement("air");
                 break;
             case "EarthGem":
-                player.currentElement = "ground";
+                player.setElementVariables("ground");
                 player.unlockElement("ground");
                 break;
             case "WaterGem":
-                player.currentElement = "water";
+                player.setElementVariables("water");
                 player.unlockElement("water");
                 break;
             case "FireGem":
-                player.currentElement = "fire";
+                player.setElementVariables("fire");
                 player.unlockElement("fire");
                 break;
         }
