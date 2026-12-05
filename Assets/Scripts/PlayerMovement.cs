@@ -14,9 +14,9 @@ public class PlayerMovement : MonoBehaviour
     public float horizontalAcceleration;
     public float jumpHeight;
 
-    private bool unlockedAir = false;
-    private bool unlockedWater = false;
-    private bool unlockedFire = false;
+    private bool unlockedAir = true;
+    private bool unlockedWater = true;
+    private bool unlockedFire = true;
     private bool unlockedGround = true;
     public string currentElement;
     private int maxJumps = 2;
@@ -77,12 +77,14 @@ public class PlayerMovement : MonoBehaviour
                 jumpHeight = 11;
                 maxHorizontalVelocity = 7;
                 rb.gravityScale = 2;
+                horizontalAcceleration = 10f;
                 currentElement = "air";
                 maxJumps = 2;
                 break;
             case "ground":
                 jumpHeight = 20;
                 maxVerticalVelocity = 4f;
+                horizontalAcceleration = 10f;
                 rb.gravityScale = 8;
                 currentElement = "ground";
                 maxJumps = 2;
@@ -90,11 +92,16 @@ public class PlayerMovement : MonoBehaviour
             case "fire":
                 currentElement = "fire";
                 jumpHeight = 11f;
+                horizontalAcceleration = 10f;
                 maxHorizontalVelocity = 4f;
                 rb.gravityScale = 3f;
                 maxJumps = 2;
                 break;
             case "water":
+                jumpHeight = 11f;
+                maxHorizontalVelocity = 5f;
+                rb.gravityScale = 3;
+                horizontalAcceleration = 0.8f;
                 currentElement = "water";
                 maxJumps = 1;
                 break;
