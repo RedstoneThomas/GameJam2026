@@ -157,8 +157,7 @@ public class PlayerMovement : MonoBehaviour
             untilDashStop = -1;
         }
         if (untilDashStop > 0) untilDashStop--;
-            float dt = Time.fixedDeltaTime;
-        // Horizontal movement
+        float dt = Time.fixedDeltaTime;
         if (movement.x > 0)
         {
             horizontalVelocity += horizontalAcceleration * dt;
@@ -177,6 +176,11 @@ public class PlayerMovement : MonoBehaviour
         {
             wallGroundedLeft = Physics2D.Raycast(transform.position, -Vector3.right, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedLeft;
             wallGroundedRight = Physics2D.Raycast(transform.position, -Vector3.left, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedRight;
+            if (jumps == 2)
+            {
+                rb.gravityScale = 0.7f;
+            }
+            if (grounded) rb.gravityScale = 2;
         }
         if (grounded)
         {
@@ -186,7 +190,6 @@ public class PlayerMovement : MonoBehaviour
         }
         if (grounded&&rb.linearVelocityY<=0) jumps = 0;
         if (wallGroundedLeft||wallGroundedRight) jumps = 0;
-        // Vertical movement
         if (movement.y > 0 && jumps < maxJumps&&prevMovementy<=0)
         {
             if (wallGroundedLeft&&!grounded)
@@ -204,14 +207,14 @@ public class PlayerMovement : MonoBehaviour
                 wallJumpedLeft = false;
             }
             else if (jumps==0) rb.linearVelocityY = jumpHeight;
-            else if(jumps==1)rb.linearVelocityY = (4*jumpHeight)/5;
+            else if (jumps==1&&currentElement=="air") rb.linearVelocityY = (2 * jumpHeight) / 5;
+            else if (jumps == 1) rb.linearVelocityY = (4 * jumpHeight) / 5;
             jumps++;
         }
         prevMovementy = movement.y;
         // Limit the speed
         horizontalVelocity = Mathf.Clamp(horizontalVelocity, -1 * maxHorizontalVelocity, maxHorizontalVelocity);
-
-        // Move the player
+        // Move the player in x
         rb.linearVelocityX = horizontalVelocity;
     }
 }
