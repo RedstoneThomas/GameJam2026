@@ -87,6 +87,16 @@ Tilemap:
   m_GameObject: {fileID: 5738926220954985515}
   m_Enabled: 1
   m_Tiles:
+  - first: {x: -1, y: -4, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 32
+      m_TileSpriteIndex: 32
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: -1, y: -3, z: 0}
     second:
       serializedVersion: 2
@@ -473,6 +483,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: fce272f0f579f874b82cdbffe42c26bd, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 5c1bd14d6f4b3394aaf741169db35286, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 30d2aec862279b747b15e9ef305ecdb0, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: 3996583562502978639, guid: 894b1af964ab04246bb22e79163c20ab, type: 3}
@@ -538,8 +550,10 @@ Tilemap:
     m_Data: {fileID: 1616412960, guid: ff8b3c93f8a521343906238f1375e2dc, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -638114514, guid: ff8b3c93f8a521343906238f1375e2dc, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 3477051545855452264, guid: 82de940dc0663dd48b6e0649e5b3d998, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 32
+  - m_RefCount: 33
     m_Data:
       e00: 1
       e01: 0
@@ -558,13 +572,13 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 32
+  - m_RefCount: 33
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: -1, y: -3, z: 0}
-  m_Size: {x: 8, y: 4, z: 1}
+  m_Origin: {x: -1, y: -4, z: 0}
+  m_Size: {x: 8, y: 5, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -640,7 +654,7 @@ TilemapRenderer:
   m_SortOrder: 0
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
---- !u!114 &8065786069945622715
+--- !u!114 &4410110940411942072
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

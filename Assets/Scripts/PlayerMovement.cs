@@ -35,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
     private bool wallJumpedRight = false;
     private bool wallJumpedLeft = false;
     private bool halfHeight = false;
+    private int crouchCounter = -1;
 
     void Start()
     {
@@ -69,7 +70,9 @@ public class PlayerMovement : MonoBehaviour
         dashesRemaining = 0;
         if(currentElement=="water")
         {
-            halfHeight=
+            halfHeight = true;
+            transform.localScale = new Vector3(1,0.5f,1);
+            crouchCounter = 10;
         }
     }
     public void unlockElement(string element)
@@ -177,7 +180,7 @@ public class PlayerMovement : MonoBehaviour
             horizontalVelocity = Mathf.MoveTowards(
                 horizontalVelocity, 0f, 4 * dt);
         }
-        grounded = Physics2D.Raycast(transform.position, -Vector3.up, GetComponent<Collider2D>().bounds.extents.y + 0.1f);
+        grounded = Physics2D.Raycast(transform.position, -Vector3.up, GetComponent<Collider2D>().bounds.extents.y + 0.5f);
         if (currentElement=="air")
         {
             wallGroundedLeft = Physics2D.Raycast(transform.position, -Vector3.right, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedLeft;
@@ -188,10 +191,16 @@ public class PlayerMovement : MonoBehaviour
             }
             if (grounded) rb.gravityScale = 2;
         }
-        if (currentElement=="water")
+        if (halfHeight)
         {
-
+            if ((!Physics2D.Raycast(transform.position, -Vector3.down, GetComponent<Collider2D>().bounds.size.y*2))&& +-    6r5)
+            {
+                transform.localScale = new Vector3(1, 1, 1);
+                halfHeight = false;
+                crouchCounter = -1;
+            }
         }
+        if (halfHeight&&crouchCounter>0)crouchCounter--;
         if (grounded)
         {
             dashesRemaining = 1;
