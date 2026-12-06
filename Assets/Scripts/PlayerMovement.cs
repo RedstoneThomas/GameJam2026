@@ -67,10 +67,7 @@ public class PlayerMovement : MonoBehaviour
             untilDashStop = 60;
         }
         dashesRemaining = 0;
-        if(currentElement=="water")
-        {
-            halfHeight=
-        }
+      
     }
     public void unlockElement(string element)
     {
