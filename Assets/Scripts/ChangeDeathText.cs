@@ -13,9 +13,9 @@ public class ChangeDEa : MonoBehaviour
             text.text = "work";
             switch (rand.Next(3)) 
             {
-                case 0: text.text = "CharName has turned to mud.Earth and Water don't mix!";break;
-                case 1: text.text = "CharName has melted into sludge.Earth and Water don’t mix!";break;
-                case 2: text.text = "CharName has been washed away. Earth and Water don’t mix!"; break;
+                case 0: text.text = "Mote has turned to mud.Earth and Water don't mix!";break;
+                case 1: text.text = "Mote has melted into sludge.Earth and Water don’t mix!"; break;
+                case 2: text.text = "Mote has been washed away. Earth and Water don’t mix!"; break;
                }
         }
         else if (VariableRememberer.deathMethod == "waterfire")
@@ -23,9 +23,9 @@ public class ChangeDEa : MonoBehaviour
             text.text = "work";
             switch (rand.Next(3))
             {
-                case 0: text.text = "CharName has been drenched. Fire and Water don’t mix!"; break;
-                case 1: text.text = "CharName has been extinguished. Fire and Water don’t mix!"; break;
-                case 2: text.text = "CharName’s spark has been put out. Fire and Water don’t mix!"; break;
+                case 0: text.text = "Mote has been drenched. Fire and Water don’t mix!"; break;
+                case 1: text.text = "Mote has been extinguished. Fire and Water don’t mix!"; break;
+                case 2: text.text = "Mote’s spark has been put out. Fire and Water don’t mix!"; break;
             }
         }
         else if (VariableRememberer.deathMethod == "airfire")
@@ -33,9 +33,9 @@ public class ChangeDEa : MonoBehaviour
             text.text = "work";
             switch (rand.Next(3))
             {
-                case 0: text.text = "CharName has been blown away. Fire and Air don’t mix!"; break;
-                case 1: text.text = "CharName has been extinguished. Fire and Air don’t mix!"; break;
-                case 2: text.text = "CharName’s spark has been put out. Fire and Air don’t mix!"; break;
+                case 0: text.text = "Mote has been blown away. Fire and Air don’t mix!"; break;
+                case 1: text.text = "Mote has been extinguished. Fire and Air don’t mix!"; break;
+                case 2: text.text = "Mote’s spark has been put out. Fire and Air don’t mix!"; break;
             }
         }
         else if (VariableRememberer.deathMethod == "fall")
@@ -43,9 +43,9 @@ public class ChangeDEa : MonoBehaviour
             text.text = "work";
             switch (rand.Next(3))
             {
-                case 0: text.text = "CharName found a deep, dark hole. Watch your step!"; break;
-                case 1: text.text = "CharName forgot to jump.Watch your step!"; break;
-                case 2: text.text = "CharName succumbed to gravity. Watch your step!"; break;
+                case 0: text.text = "Mote found a deep, dark hole. Watch your step!"; break;
+                case 1: text.text = "Mote forgot to jump.Watch your step!"; break;
+                case 2: text.text = "Mote succumbed to gravity. Watch your step!"; break;
             }
         }
         else

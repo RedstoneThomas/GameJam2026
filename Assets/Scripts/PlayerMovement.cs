@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 movement;
     public Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
+    private Animator animator;
     private float prevMovementy;
     private bool facingRight = true;
     private int untilDashStop = -1;
@@ -40,6 +41,7 @@ public class PlayerMovement : MonoBehaviour
     public int fireDashingCounter = 0;
     void Start()
     {
+        animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         maxHorizontalVelocity = 4f;
@@ -47,6 +49,8 @@ public class PlayerMovement : MonoBehaviour
         horizontalAcceleration = 10f;
         jumpHeight = 11f;
         rb.gravityScale = 3f;
+
+        animator.SetInteger("Element", 0);
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -127,6 +131,7 @@ public class PlayerMovement : MonoBehaviour
                 currentElement = "air";
                 maxJumps = 2;
                 rb.mass = 1;
+                animator.SetInteger("Element", 1);
                 break;
             case "ground":
                 jumpHeight = 20;
@@ -136,6 +141,7 @@ public class PlayerMovement : MonoBehaviour
                 currentElement = "ground";
                 maxJumps = 2;
                 rb.mass = 50;
+                animator.SetInteger("Element", 2);
                 break;
             case "fire":
                 currentElement = "fire";
@@ -145,6 +151,7 @@ public class PlayerMovement : MonoBehaviour
                 rb.gravityScale = 3f;
                 maxJumps = 2;
                 rb.mass = 1;
+                animator.SetInteger("Element", 3);
                 break;
             case "water":
                 jumpHeight = 11f;
@@ -154,6 +161,7 @@ public class PlayerMovement : MonoBehaviour
                 currentElement = "water";
                 maxJumps = 1;
                 rb.mass = 1;
+                animator.SetInteger("Element", 4);
                 break;
         }
         wallGroundedLeft = false;
@@ -162,6 +170,7 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {
+        Debug.Log($"Animator found: {animator != null} | Element set to: {animator?.GetInteger("Element")}");
         if (fireDashingCounter > 0) fireDashingCounter--;
         if (rb.linearVelocityX > 0)
         {
