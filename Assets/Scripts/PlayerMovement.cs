@@ -4,6 +4,7 @@ using UnityEditor.Build;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -36,7 +37,6 @@ public class PlayerMovement : MonoBehaviour
     private bool wallJumpedLeft = false;
     private bool halfHeight = false;
     private int crouchCounter = -1;
-
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -103,9 +103,12 @@ public class PlayerMovement : MonoBehaviour
                 break;
         }
     }
-    public void die()
+    public void die(string deathSource)
     {
-
+        if (deathSource == "fall") VariableRememberer.deathMethod = "fall";
+        else VariableRememberer.deathMethod = deathSource + currentElement;
+        
+            SceneManager.LoadScene("Death");
     }
     public void setElementVariables(string element)
     {
@@ -154,6 +157,7 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {
+        
         if (rb.linearVelocityX > 0)
         {
             facingRight = true;
