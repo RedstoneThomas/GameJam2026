@@ -34,6 +34,7 @@ public class PlayerMovement : MonoBehaviour
     private bool wallGroundedRight = false;
     private bool wallJumpedRight = false;
     private bool wallJumpedLeft = false;
+    private bool halfHeight = false;
 
     void Start()
     {
@@ -66,6 +67,10 @@ public class PlayerMovement : MonoBehaviour
             untilDashStop = 60;
         }
         dashesRemaining = 0;
+        if(currentElement=="water")
+        {
+            halfHeight=
+        }
     }
     public void unlockElement(string element)
     {
@@ -138,6 +143,7 @@ public class PlayerMovement : MonoBehaviour
         }
         wallGroundedLeft = false;
         wallGroundedRight = false;
+        halfHeight = false;
     }
     void Update()
     {
@@ -181,6 +187,10 @@ public class PlayerMovement : MonoBehaviour
                 rb.gravityScale = 0.7f;
             }
             if (grounded) rb.gravityScale = 2;
+        }
+        if (currentElement=="water")
+        {
+
         }
         if (grounded)
         {
