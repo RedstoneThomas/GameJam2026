@@ -37,6 +37,7 @@ public class PlayerMovement : MonoBehaviour
     private bool wallJumpedLeft = false;
     private bool halfHeight = false;
     private int crouchCounter = -1;
+    public int fireDashingCounter = 0;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -73,6 +74,10 @@ public class PlayerMovement : MonoBehaviour
             halfHeight = true;
             transform.localScale = new Vector3(1, 0.5f, 1);
             crouchCounter = 100;
+        }
+        if(currentElement=="fire")
+        {
+            fireDashingCounter = 100;
         }
     }
     public void unlockElement(string element)
@@ -157,7 +162,7 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {
-        
+        if (fireDashingCounter > 0) fireDashingCounter--;
         if (rb.linearVelocityX > 0)
         {
             facingRight = true;
