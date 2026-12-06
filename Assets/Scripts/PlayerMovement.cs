@@ -35,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
     private bool wallJumpedRight = false;
     private bool wallJumpedLeft = false;
     private bool halfHeight = false;
+    private int crouchCounter = -1;
 
     void Start()
     {
@@ -45,16 +46,16 @@ public class PlayerMovement : MonoBehaviour
         horizontalAcceleration = 10f;
         jumpHeight = 11f;
         rb.gravityScale = 3f;
-       }
+    }
 
     public void OnMove(InputAction.CallbackContext context)
     {
         movement = context.ReadValue<Vector2>();
-        
+
     }
     public void sprint(InputAction.CallbackContext context)
     {
-        if (facingRight&&dashesRemaining==1&&untilDashStop==-1)
+        if (facingRight && dashesRemaining == 1 && untilDashStop == -1)
         {
             horizontalVelocity = 20;
             maxHorizontalVelocity += 20;
@@ -67,21 +68,26 @@ public class PlayerMovement : MonoBehaviour
             untilDashStop = 60;
         }
         dashesRemaining = 0;
-      
+        if (currentElement == "water")
+        {
+            halfHeight = true;
+            transform.localScale = new Vector3(1, 0.5f, 1);
+            crouchCounter = 100;
+        }
     }
     public void unlockElement(string element)
     {
-        switch(element)
+        switch (element)
         {
-            case "air":unlockedAir = true;break;
-            case "water":unlockedWater = true;break;
-            case "fire":unlockedFire = true;break;
-            case "ground":unlockedGround = true;break;
+            case "air": unlockedAir = true; break;
+            case "water": unlockedWater = true; break;
+            case "fire": unlockedFire = true; break;
+            case "ground": unlockedGround = true; break;
         }
     }
     public void setElement(InputAction.CallbackContext context)
     {
-        switch (context.control.name) 
+        switch (context.control.name)
         {
             case "1":
                 if (unlockedAir) setElementVariables("air");
@@ -96,6 +102,10 @@ public class PlayerMovement : MonoBehaviour
                 if (unlockedWater) setElementVariables("water");
                 break;
         }
+    }
+    public void die()
+    {
+
     }
     public void setElementVariables(string element)
     {
@@ -174,47 +184,53 @@ public class PlayerMovement : MonoBehaviour
             horizontalVelocity = Mathf.MoveTowards(
                 horizontalVelocity, 0f, 4 * dt);
         }
-        grounded = Physics2D.Raycast(transform.position, -Vector3.up, GetComponent<Collider2D>().bounds.extents.y + 0.1f);
-        if (currentElement=="air")
+        grounded = Physics2D.Raycast(transform.position, -Vector3.up, GetComponent<Collider2D>().bounds.extents.y + 0.5f);
+        if (currentElement == "air")
         {
-            wallGroundedLeft = Physics2D.Raycast(transform.position, -Vector3.right, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedLeft;
-            wallGroundedRight = Physics2D.Raycast(transform.position, -Vector3.left, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedRight;
+            wallGroundedLeft = Physics2D.Raycast(transform.position, -Vector3.right, GetComponent<Collider2D>().bounds.extents.x + 0.1f) && !wallJumpedLeft;
+            wallGroundedRight = Physics2D.Raycast(transform.position, -Vector3.left, GetComponent<Collider2D>().bounds.extents.x + 0.1f) && !wallJumpedRight;
             if (jumps == 2)
             {
                 rb.gravityScale = 0.7f;
             }
             if (grounded) rb.gravityScale = 2;
         }
-        if (currentElement=="water")
+        if (halfHeight&&crouchCounter<=0)
         {
-
+            if ((!Physics2D.Raycast(transform.position, -Vector3.down, GetComponent<Collider2D>().bounds.size.y * 2)))
+            {
+                transform.localScale = new Vector3(1, 1, 1);
+                halfHeight = false;
+                crouchCounter = -1;
+            }
         }
+        if (halfHeight && crouchCounter > 0) crouchCounter--;
         if (grounded)
         {
             dashesRemaining = 1;
             wallJumpedRight = false;
             wallJumpedLeft = false;
         }
-        if (grounded&&rb.linearVelocityY<=0) jumps = 0;
-        if (wallGroundedLeft||wallGroundedRight) jumps = 0;
-        if (movement.y > 0 && jumps < maxJumps&&prevMovementy<=0)
+        if (grounded && rb.linearVelocityY <= 0) jumps = 0;
+        if (wallGroundedLeft || wallGroundedRight) jumps = 0;
+        if (movement.y > 0 && jumps < maxJumps && prevMovementy <= 0)
         {
-            if (wallGroundedLeft&&!grounded)
+            if (wallGroundedLeft && !grounded)
             {
                 rb.linearVelocityY = jumpHeight;
                 horizontalVelocity += 10;
                 wallJumpedLeft = true;
                 wallJumpedRight = false;
             }
-            else if (wallGroundedRight&&!grounded)
+            else if (wallGroundedRight && !grounded)
             {
                 rb.linearVelocityY = jumpHeight;
                 horizontalVelocity -= 10;
                 wallJumpedRight = true;
                 wallJumpedLeft = false;
             }
-            else if (jumps==0) rb.linearVelocityY = jumpHeight;
-            else if (jumps==1&&currentElement=="air") rb.linearVelocityY = (2 * jumpHeight) / 5;
+            else if (jumps == 0) rb.linearVelocityY = jumpHeight;
+            else if (jumps == 1 && currentElement == "air") rb.linearVelocityY = (2 * jumpHeight) / 5;
             else if (jumps == 1) rb.linearVelocityY = (4 * jumpHeight) / 5;
             jumps++;
         }
