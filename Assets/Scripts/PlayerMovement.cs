@@ -25,6 +25,7 @@ public class PlayerMovement : MonoBehaviour
     private int jumps = 0;
     private Vector2 movement;
     private Rigidbody2D rb;
+    private SpriteRenderer spriteRenderer;
     private float prevMovementy;
     private bool facingRight = true;
     private int untilDashStop = -1;
@@ -37,6 +38,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         maxHorizontalVelocity = 4f;
         maxVerticalVelocity = 4f;
         horizontalAcceleration = 10f;
@@ -54,6 +56,12 @@ public class PlayerMovement : MonoBehaviour
         if (facingRight&&dashesRemaining==1&&untilDashStop==-1)
         {
             horizontalVelocity = 20;
+            maxHorizontalVelocity += 20;
+            untilDashStop = 60;
+        }
+        if (!facingRight && dashesRemaining == 1 && untilDashStop == -1)
+        {
+            horizontalVelocity = -20;
             maxHorizontalVelocity += 20;
             untilDashStop = 60;
         }
@@ -133,6 +141,16 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {
+        if (rb.linearVelocityX > 0)
+        {
+            facingRight = true;
+            spriteRenderer.flipX = false;
+        }
+        if (rb.linearVelocityX < 0)
+        {
+            facingRight = false;
+            spriteRenderer.flipX = true;
+        }
         if (untilDashStop == 0)
         {
             maxHorizontalVelocity -= 20;
@@ -155,7 +173,7 @@ public class PlayerMovement : MonoBehaviour
                 horizontalVelocity, 0f, 4 * dt);
         }
         grounded = Physics2D.Raycast(transform.position, -Vector3.up, GetComponent<Collider2D>().bounds.extents.y + 0.1f);
-        if (unlockedAir)
+        if (currentElement=="air")
         {
             wallGroundedLeft = Physics2D.Raycast(transform.position, -Vector3.right, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedLeft;
             wallGroundedRight = Physics2D.Raycast(transform.position, -Vector3.left, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedRight;
