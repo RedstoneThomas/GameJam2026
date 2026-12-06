@@ -29,6 +29,10 @@ public class PlayerMovement : MonoBehaviour
     private bool facingRight = true;
     private int untilDashStop = -1;
     private int dashesRemaining = 1;
+    private bool wallGroundedLeft = false;
+    private bool wallGroundedRight = false;
+    private bool wallJumpedRight = false;
+    private bool wallJumpedLeft = false;
 
     void Start()
     {
@@ -49,9 +53,9 @@ public class PlayerMovement : MonoBehaviour
     {
         if (facingRight&&dashesRemaining==1&&untilDashStop==-1)
         {
-            horizontalVelocity += 20;
+            horizontalVelocity = 20;
             maxHorizontalVelocity += 20;
-            untilDashStop = 10;
+            untilDashStop = 60;
         }
         dashesRemaining = 0;
     }
@@ -94,6 +98,7 @@ public class PlayerMovement : MonoBehaviour
                 horizontalAcceleration = 10f;
                 currentElement = "air";
                 maxJumps = 2;
+                rb.mass = 1;
                 break;
             case "ground":
                 jumpHeight = 20;
@@ -102,6 +107,7 @@ public class PlayerMovement : MonoBehaviour
                 rb.gravityScale = 8;
                 currentElement = "ground";
                 maxJumps = 2;
+                rb.mass = 50;
                 break;
             case "fire":
                 currentElement = "fire";
@@ -110,6 +116,7 @@ public class PlayerMovement : MonoBehaviour
                 maxHorizontalVelocity = 4f;
                 rb.gravityScale = 3f;
                 maxJumps = 2;
+                rb.mass = 1;
                 break;
             case "water":
                 jumpHeight = 11f;
@@ -118,8 +125,11 @@ public class PlayerMovement : MonoBehaviour
                 horizontalAcceleration = 0.8f;
                 currentElement = "water";
                 maxJumps = 1;
+                rb.mass = 1;
                 break;
         }
+        wallGroundedLeft = false;
+        wallGroundedRight = false;
     }
     void Update()
     {
@@ -145,12 +155,37 @@ public class PlayerMovement : MonoBehaviour
                 horizontalVelocity, 0f, 4 * dt);
         }
         grounded = Physics2D.Raycast(transform.position, -Vector3.up, GetComponent<Collider2D>().bounds.extents.y + 0.1f);
-        if (grounded) dashesRemaining = 1;
+        if (unlockedAir)
+        {
+            wallGroundedLeft = Physics2D.Raycast(transform.position, -Vector3.right, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedLeft;
+            wallGroundedRight = Physics2D.Raycast(transform.position, -Vector3.left, GetComponent<Collider2D>().bounds.extents.x + 0.1f)&&!wallJumpedRight;
+        }
+        if (grounded)
+        {
+            dashesRemaining = 1;
+            wallJumpedRight = false;
+            wallJumpedLeft = false;
+        }
         if (grounded&&rb.linearVelocityY<=0) jumps = 0;
+        if (wallGroundedLeft||wallGroundedRight) jumps = 0;
         // Vertical movement
         if (movement.y > 0 && jumps < maxJumps&&prevMovementy<=0)
         {
-            if(jumps==0) rb.linearVelocityY = jumpHeight;
+            if (wallGroundedLeft&&!grounded)
+            {
+                rb.linearVelocityY = jumpHeight;
+                horizontalVelocity += 10;
+                wallJumpedLeft = true;
+                wallJumpedRight = false;
+            }
+            else if (wallGroundedRight&&!grounded)
+            {
+                rb.linearVelocityY = jumpHeight;
+                horizontalVelocity -= 10;
+                wallJumpedRight = true;
+                wallJumpedLeft = false;
+            }
+            else if (jumps==0) rb.linearVelocityY = jumpHeight;
             else if(jumps==1)rb.linearVelocityY = (4*jumpHeight)/5;
             jumps++;
         }
