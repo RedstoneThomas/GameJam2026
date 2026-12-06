@@ -24,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
     private bool grounded = true;
     private int jumps = 0;
     private Vector2 movement;
-    private Rigidbody2D rb;
+    public Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private float prevMovementy;
     private bool facingRight = true;
